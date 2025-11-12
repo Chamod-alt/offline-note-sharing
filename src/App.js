@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Homepage";
+import {LoginPage} from "./pages/Login"
+import SharedNoteView from "./pages/SharedNoteView";
+import {SignupPage} from "./pages/Signup";
+import { SignInMethod } from "firebase/auth";
+import { ThemeProvider } from "./context/ThemeContext";
 
-function App() {
+
+
+export default function App() {
+
+ 
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+    <BrowserRouter>
+      <Routes>
+         
+         <Route path="/" element={<SignupPage />} />
+         <Route path ="/login" element={<LoginPage />} />
+        <Route path="/Home" element={<Home />} />
+         <Route path="/sharedNotes" element={<SharedNoteView />} />
+         
+      </Routes>
+    </BrowserRouter>
+    </ThemeProvider>
   );
 }
-
-export default App;
